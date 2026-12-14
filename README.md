@@ -1,93 +1,82 @@
 # FoodGo 🍔
 
-A cross-platform food delivery app built with Flutter.
+A cross-platform **food ordering app** built with **Flutter**. Users sign up, browse the menu, customize their meal, add it to the cart and place orders, all in a clean, smooth interface connected to a REST API.
 
-## About
+![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)
+![Provider](https://img.shields.io/badge/State-Provider-6C47FF)
+![Dio](https://img.shields.io/badge/HTTP-Dio-0F9D58)
 
-FoodGo lets users browse food, manage a cart, track order history, and manage their profile — all from a single app that runs on mobile, web, and desktop.
+---
 
-## Features
+## ✨ Features
 
-- 🏠 **Home** – browse available food items
-- 🛒 **Cart** – add and manage items before checkout
-- 📦 **Order History** – view past orders
-- 👤 **Profile** – update personal details and change profile picture
-- 🔐 **Authentication** – sign up and log in with your own account
+- **Authentication:** sign up and login, with the session saved on the device
+- **Home:** food categories, search and product cards
+- **Product details:** choose toppings and set the spice level with a slider
+- **Cart:** add and remove items and update quantities
+- **Order history:** view previous orders
+- **Profile:** edit your details and pick a profile photo from the gallery
+- **Connectivity check:** clear messages when there's no internet connection
 
-## Platforms
+## 🏗️ Architecture
 
-Built with Flutter, so it runs on:
+The project uses a **feature-based structure**, with each feature keeping its own data and views:
 
-- Android
-- iOS
-- Web
-- Windows
-- macOS
-- Linux
+```
+lib/
+├── core/
+│   ├── services/      # Dio API client, API service, error & exception handling
+│   └── Utils/         # SharedPreferences helper (token storage)
+├── features/
+│   ├── auth/          # Login & signup (repository + user model)
+│   ├── home/          # Categories, products, search (provider + models)
+│   ├── product/       # Product details, toppings, spice slider
+│   ├── cart/          # Cart repository, model and views
+│   ├── orderHistory/  # Previous orders
+│   └── Profile/       # User profile
+├── screens/           # Splash, login, signup, root navigation
+├── widgets/           # Reusable buttons, text fields, snackbars
+└── globals/           # App colors
+```
 
-## Tech Stack & Packages
+- **Repository pattern:** API calls are kept separate from the UI
+- **Central API layer:** a single Dio client with a token interceptor and custom error handling
+- **State management:** Provider
+- **Reusable widgets:** shared buttons, inputs and snackbars across screens
 
-| Package | Purpose |
+## 🛠️ Tech Stack
+
+| Purpose | Package |
 |---|---|
-| [`dio`](https://pub.dev/packages/dio) | HTTP client for API requests |
-| [`shared_preferences`](https://pub.dev/packages/shared_preferences) | Local key-value storage |
-| [`image_picker`](https://pub.dev/packages/image_picker) | Pick images from gallery/camera (e.g. profile picture) |
-| `image_network` | Load and display network images |
-| `provider` | State management |
+| Networking | `dio` |
+| State management | `provider` |
+| Local storage | `shared_preferences` |
+| Image picking | `image_picker` |
+| Network images | `image_network` |
+| Connectivity | `connectivity_plus` |
+| Fonts | `google_fonts` |
 
-## API
+<!-- Screenshots: add screenshots/home.png, product.png, cart.png, login.png, then uncomment
+## 📱 Screenshots
 
-The app communicates with a backend hosted at:
+| Home | Product Details | Cart | Login |
+|---|---|---|---|
+| ![Home](screenshots/home.png) | ![Product](screenshots/product.png) | ![Cart](screenshots/cart.png) | ![Login](screenshots/login.png) |
+-->
 
-```
-https://sonic-zdi0.onrender.com/api
-```
+## 🚀 Getting Started
 
-## Getting Started
-
-### Prerequisites
-
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) installed
-- A configured emulator/simulator, or a physical device connected
-
-### Installation
-
-1. Clone the repository
-   ```bash
-   git clone https://github.com/AlaaAlzammar/FoodGo.git
-   cd FoodGo
-   ```
-
-2. Install dependencies
-   ```bash
-   flutter pub get
-   ```
-
-3. Run the app
-   ```bash
-   flutter run
-   ```
-
-## Project Structure
-
-```
-FoodGo/
-├── android/       # Android platform files
-├── ios/            # iOS platform files
-├── web/            # Web platform files
-├── windows/         # Windows platform files
-├── macos/           # macOS platform files
-├── linux/           # Linux platform files
-├── lib/             # Main Dart source code
-├── assets/          # Images, fonts, and other assets
-├── test/            # Tests
-└── pubspec.yaml      # Project dependencies and metadata
+```bash
+git clone https://github.com/AlaaAlzammar/FoodGo.git
+cd FoodGo
+flutter pub get
+flutter run
 ```
 
-## Contributing
+Requires Flutter SDK 3.9 or later.
 
-Contributions, issues, and feature requests are welcome. Feel free to open a pull request or issue.
+## 👩‍💻 Author
 
-## License
-
-No license specified yet.
+**Alaa Alzammar**, Full-Stack Developer
+[GitHub](https://github.com/AlaaAlzammar) · [LinkedIn](https://linkedin.com/in/alaa-elzammar-5b5968364)
