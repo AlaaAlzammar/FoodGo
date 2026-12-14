@@ -8,7 +8,7 @@ class Dioclient {
       headers: {"Content-Type": "application/json"},
     ),
   );
-  DioClient() {
+  Dioclient() {
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
