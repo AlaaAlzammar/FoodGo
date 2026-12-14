@@ -134,6 +134,26 @@ class _LoginscreenState extends State<Loginscreen> {
                         style: TextStyle(color: Colors.white),
                       ),
                     ),
+                    SizedBox(height: 16),
+                    GestureDetector(
+                      onTap: () async {
+                        await authRepo.loginDemo();
+                        if (!mounted) return;
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => Root()),
+                        );
+                      },
+                      child: Text(
+                        'Try the demo account',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          decoration: TextDecoration.underline,
+                          decorationColor: Colors.white,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),

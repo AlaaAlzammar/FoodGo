@@ -7,6 +7,8 @@ A cross-platform **food ordering app** built with **Flutter**. Users sign up, br
 ![Provider](https://img.shields.io/badge/State-Provider-6C47FF)
 ![Dio](https://img.shields.io/badge/HTTP-Dio-0F9D58)
 
+**🔗 Live demo:** [foodgo-pi.vercel.app](https://foodgo-pi.vercel.app). Tap **"Try the demo account"** on the login screen to explore the app with sample data.
+
 ---
 
 ## ✨ Features
@@ -18,6 +20,7 @@ A cross-platform **food ordering app** built with **Flutter**. Users sign up, br
 - **Order history:** view previous orders
 - **Profile:** edit your details and pick a profile photo from the gallery
 - **Connectivity check:** clear messages when there's no internet connection
+- **Demo mode:** a built-in demo account with sample products and a local cart, so the app works even when the API is offline
 
 ## 🏗️ Architecture
 

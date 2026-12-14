@@ -1,3 +1,4 @@
+import 'package:my_project/widgets/app_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:image_network/image_network.dart';
@@ -74,7 +75,7 @@ class ToppingCard extends StatelessWidget {
             width: 70,
             child: Card(
               color: Colors.white,
-              child: ImageNetwork(image: imageUrl, height: 80, width: 70),
+              child: AppImage(image: imageUrl, height: 80, width: 70),
             ),
           ),
         ),

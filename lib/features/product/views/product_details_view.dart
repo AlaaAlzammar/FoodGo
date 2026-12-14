@@ -115,7 +115,7 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
               ),
             ),
             SizedBox(height: 30),
-            Customtext(text: 'Side opreations ', size: 20),
+            Customtext(text: 'Side options', size: 20),
             SizedBox(height: 70),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -166,7 +166,7 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
         ),
       ),
       bottomSheet: Container(
-        height: 100,
+        height: 110,
         decoration: BoxDecoration(
           color: AppColors.primary,
           borderRadius: BorderRadius.only(
@@ -175,7 +175,7 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
           ),
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [

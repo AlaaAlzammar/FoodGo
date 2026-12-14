@@ -32,10 +32,10 @@ class Orderhistoryview extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Customtext(
-                            text: 'HUmburger',
+                            text: 'Hamburger',
                             weight: FontWeight.bold,
                           ),
-                          Customtext(text: 'Quaintity: 3'),
+                          Customtext(text: 'Quantity: 3'),
                           Customtext(text: 'Price: 20\$'),
                         ],
                       ),

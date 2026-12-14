@@ -6,6 +6,8 @@ class Dioclient {
     BaseOptions(
       baseUrl: 'https://sonic-zdi0.onrender.com/api',
       headers: {"Content-Type": "application/json"},
+      connectTimeout: const Duration(seconds: 8),
+      receiveTimeout: const Duration(seconds: 8),
     ),
   );
   Dioclient() {

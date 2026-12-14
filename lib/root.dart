@@ -63,9 +63,10 @@ class _RootState extends State<Root> {
         ],
         onTap: (value) {
           setState(() {
+            // Rebuild the cart each time it's opened so it shows the latest items.
+            if (value == 1) screens[1] = Cartview(key: UniqueKey());
             currentScreen = value;
           });
-          controller.jumpToPage(currentScreen);
         },
       ),
     );

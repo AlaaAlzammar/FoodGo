@@ -1,3 +1,4 @@
+import 'package:my_project/widgets/app_image.dart';
 import 'package:flutter/material.dart';
 import 'package:my_project/widgets/customText.dart';
 import 'package:image_network/image_network.dart';
@@ -20,13 +21,18 @@ class CardItem extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(child: ImageNetwork(image: image, width: 120, height: 120)),
+            Center(child: AppImage(image: image, width: 120, height: 120)),
             SizedBox(height: 15),
             Customtext(text: text, weight: FontWeight.bold),
             SizedBox(height: 5),
             Customtext(text: desc, size: 12),
             SizedBox(height: 10),
-            Customtext(text: ' $rate ⭐', weight: FontWeight.bold),
+            Row(
+              children: [
+                Icon(Icons.star_rounded, color: Colors.amber, size: 18),
+                Customtext(text: ' $rate', weight: FontWeight.bold),
+              ],
+            ),
           ],
         ),
       ),

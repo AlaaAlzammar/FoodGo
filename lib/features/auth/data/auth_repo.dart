@@ -1,4 +1,5 @@
 import 'package:my_project/core/Utils/pref_helper.dart';
+import 'package:my_project/core/demo/demo_data.dart';
 
 import 'package:my_project/core/services/api_error.dart';
 import 'package:my_project/core/services/api_exception.dart';
@@ -97,6 +98,10 @@ class AuthRepo {
       if (token == null || token == 'guest') {
         return null;
       }
+      if (token == DemoData.demoToken) {
+        _currentUser = DemoData.user;
+        return DemoData.user;
+      }
       final response = await apiService.get('/profile');
       final user = UserModel.fromJson(response["data"]);
       _currentUser = user;
@@ -157,6 +162,12 @@ class AuthRepo {
 
   // logout
   Future<void> logout() async {
+    if (await PrefHelper.getToken() == DemoData.demoToken) {
+      await PrefHelper.clearToken();
+      _currentUser = null;
+      isGuest = true;
+      return;
+    }
     final response = await apiService.post('/logout', {});
     if (response["data"] != null) {
       throw ApiError(message: 'error');
@@ -185,6 +196,14 @@ class AuthRepo {
       _currentUser = null;
       return null;
     }
+  }
+
+  // demo account: works offline with the sample data in DemoData
+  Future<UserModel> loginDemo() async {
+    await PrefHelper.saveToken(DemoData.demoToken);
+    isGuest = false;
+    _currentUser = DemoData.user;
+    return DemoData.user;
   }
 
   // continu as guest

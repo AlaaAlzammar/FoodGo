@@ -22,7 +22,8 @@ class Cartview extends StatefulWidget {
 }
 
 class _CartviewState extends State<Cartview> {
-  late List<int> quantities;
+  List<int> quantities = [];
+  bool _quantitiesReady = false;
 
   CartRepo cartRepo = CartRepo();
   late Future<GetCartResponse?> cartResponse;
@@ -51,6 +52,7 @@ class _CartviewState extends State<Cartview> {
       customSnackBar("item deleted");
       setState(() {
         isLoading = false;
+        cartResponse = cartRepo.getCartData();
       });
     } catch (e) {
       setState(() {
@@ -90,18 +92,18 @@ class _CartviewState extends State<Cartview> {
         future: cartResponse,
         builder: (context, shot) {
           if (shot.connectionState == ConnectionState.waiting) {
-            return SliverToBoxAdapter(
-              child: Center(child: CircularProgressIndicator()),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
-          if (shot.hasError) {
-            return SliverToBoxAdapter(
-              child: Center(child: Text("Error loading products")),
-            );
+          if (shot.hasError || shot.data == null) {
+            return const Center(child: Text("Error loading cart"));
           }
           final cartList = shot.data!;
           final items = cartList.cartDate.items;
-          quantities = List.generate(items.length, (index) => items[index].qty);
+          if (shot.connectionState == ConnectionState.done &&
+              (!_quantitiesReady || quantities.length != items.length)) {
+            quantities = List.generate(items.length, (i) => items[i].qty);
+            _quantitiesReady = true;
+          }
 
           return Scaffold(
             appBar: AppBar(
@@ -115,9 +117,11 @@ class _CartviewState extends State<Cartview> {
               ),
             ),
             body: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
-              child: ListView.builder(
-                padding: EdgeInsets.only(bottom: 120, top: 100),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              child: items.isEmpty
+                  ? const Center(child: Text('Your cart is empty'))
+                  : ListView.builder(
+                padding: EdgeInsets.only(bottom: 120, top: 40),
                 itemCount: items.length,
                 itemBuilder: (context, index) {
                   final item = cartList.cartDate.items[index];
